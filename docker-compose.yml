@@ -3,8 +3,8 @@ name: paiwan-art
 
 services:
   website:
-    image: ghcr.io/cnotv/paiwan-art:latest
-    # generative-art already binds 3000 and 3001 on the Hetzner host.
+    image: ghcr.io/cnotv/paiwan-art:${IMAGE_TAG:-latest}
+    # Set HOST_PORT in .env on the server when another app already has this port.
     ports:
-      - ${HOST_PORT:-3002}:80
+      - ${HOST_PORT:-3005}:80
     restart: unless-stopped

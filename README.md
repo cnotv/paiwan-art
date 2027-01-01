@@ -18,18 +18,13 @@ docker build -t paiwan-art . && docker run --rm -p 8000:80 paiwan-art
 
 ## Deploy
 
-Every push to `main` builds an image to `ghcr.io/cnotv/paiwan-art` and restarts it on the Hetzner host through `.github/workflows/deploy.yml`.
+The previews and the deploy come from [cnotv/gateway](https://github.com/cnotv/gateway), shared by every project.
 
-The container listens on host port **3002**, because generative-art already uses 3000 and 3001 on the same machine. Set `HOST_PORT` in `~/paiwan-art/.env` on the server to change it.
+- Every pull request gets its own link, `https://paiwan-art-pr-<number>.preview.cnotv.xyz`, which is deleted when it is closed.
+- Every push to `main` builds an image and starts it on the server, once the repository variable `PAIWAN_ART_DOMAIN` holds the site's domain. Until then the deploy is skipped.
+- To roll back, run `Deploy to cloud` by hand with the tag of an earlier image.
 
-Repository secrets needed (same values as generative-art):
-
-| Secret | Value |
-| --- | --- |
-| `HETZNER_HOST` | Server IP or hostname |
-| `HETZNER_USERNAME` | SSH user |
-| `HETZNER_SSH_KEY` | Private key for that user |
-| `HETZNER_PORT` | SSH port (optional, defaults to 22) |
+The secrets have the same names in every project; gateway's README lists them and the command that sets them. The container listens on host port 3005. Set `HOST_PORT` in the `.env` file next to the compose file on the server to change it.
 
 ## Placeholders to replace
 
