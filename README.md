@@ -26,10 +26,11 @@ Repository secrets needed (same values as generative-art):
 
 | Secret | Value |
 | --- | --- |
-| `HETZNER_HOST` | Server IP or hostname |
-| `HETZNER_USERNAME` | SSH user |
-| `HETZNER_SSH_KEY` | Private key for that user |
-| `HETZNER_PORT` | SSH port (optional, defaults to 22) |
+| `DEPLOY_HOST` | Server IP or hostname |
+| `DEPLOY_USERNAME` | SSH user |
+| `DEPLOY_SSH_KEY` | Private key for that user |
+| `DEPLOY_PORT` | SSH port (optional, defaults to 22) |
+| `DEPLOY_DIRECTORY` | The app's own folder (optional, defaults to `paiwan-art` in the home folder) |
 
 ## Placeholders to replace
 
